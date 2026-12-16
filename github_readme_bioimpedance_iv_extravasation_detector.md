@@ -28,7 +28,7 @@ A low-cost, standalone, non-invasive **intravenous (IV) extravasation alert syst
 
 **Extravasation** occurs when intravenously administered fluids—such as CT contrast media or chemotherapy drugs—accidentally leak out of a vein and pool in the surrounding soft tissue. While most minor leaks cause only localized swelling or discomfort, moderate-to-large extravasations can lead to severe tissue ulceration, necrosis, and even require plastic surgery.
 
-Commercial extravasation detection systems are often proprietary and tightly coupled to expensive mechanical power injectors. This project demonstrates a **universal, standalone alert unit (~$15–$20 BOM)** that can be placed over any standard IV site to provide continuous, real-time audiovisual warnings (red LED + pulsed buzzer) without requiring specialized infusion pumps.
+Commercial extravasation detection systems are often proprietary and tightly coupled to expensive mechanical power injectors. This project demonstrates a **universal, standalone alert unit (~$$15–$20 BOM)** that can be placed over any standard IV site to provide continuous, real-time audiovisual warnings (red LED + pulsed buzzer) without requiring specialized infusion pumps.
 
 ---
 
@@ -66,8 +66,8 @@ Commercial extravasation detection systems are often proprietary and tightly cou
 ```
 
 ### Signal Chain Breakdown
-1. **50 kHz Excitation (`AD9833`):** Generates a clean 50 kHz sine wave ($\approx 0.6\text{ V}_{\text{pp}}$, $0.3\text{ V}_{\text{peak}}$), AC-coupled via a $1\ \mu\text{F}$ capacitor.
-2. **Constant-Current Driver (Load-in-Loop Op-Amp):** Drives a steady, imperceptible AC current of $\approx 0.21\text{ mA}_{\text{RMS}}$ ($0.3\text{ V}_{\text{peak}} / 1\text{ k}\Omega$) through the outer two electrodes, well below the IEC 60601-1 safety limit ($0.5\text{ mA}_{\text{RMS}}$ at 50 kHz).
+1. **50 kHz Excitation (`AD9833`):** Generates a clean 50 kHz sine wave ($$\approx 0.6\text{ V}_{\text{pp}}$, $0.3\text{ V}_{\text{peak}}$$), AC-coupled via a $1\ \mu\text{F}$ capacitor.
+2. **Constant-Current Driver (Load-in-Loop Op-Amp):** Drives a steady, imperceptible AC current of $$\approx 0.21\text{ mA}_{\text{RMS}}$$ ($0.3\text{ V}_{\text{peak}} / 1\text{ k}\Omega$) through the outer two electrodes, well below the IEC 60601-1 safety limit ($0.5\text{ mA}_{\text{RMS}}$ at 50 kHz).
 3. **Differential Voltage Sensing (Instrumentation Amplifier):** Measures the voltage drop across the inner two electrodes with a gain of $\approx 50$. For a typical $100\ \Omega$ tissue baseline, the $30\text{ mV}_{\text{peak}}$ tissue signal is amplified to $1.5\text{ V}_{\text{peak}}$.
 4. **Precision Peak Detector (AC-to-DC):** A `TL072` op-amp with `1N4148` diodes, a $100\text{ nF}$ hold capacitor, and a $100\text{ k}\Omega$ bleed resistor ($\tau = 10\text{ ms}$) converts the 50 kHz amplitude into a smooth DC voltage directly proportional to tissue impedance $|Z|$.
 5. **ADC Protection & Processing (`ESP32`):** A $1\text{ k}\Omega$ series resistor and $3.3\text{ V}$ Zener diode protect the ESP32 ADC pin from open-electrode voltage spikes. The ESP32 samples at 100 Hz, filters noise, tracks impedance shifts, and drives the alert outputs.
